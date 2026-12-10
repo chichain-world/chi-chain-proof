@@ -25,3 +25,7 @@ This document outlines the high-level technical architecture for the Chi-Chain M
 4. The program emits an event, Helius webhook forwards it, backend updates status.
 5. Worker completes the service, employer confirms.
 6. Backend triggers escrow release on Solana.
+
+## 4. Future Target Architecture (Not Part of Sprint 1)
+
+The full production target stack, including mobile clients, managed search and cache layers, and the complete fiat on/off-ramp integration, is documented separately in `diagrams/future-target-architecture.png`. It is not part of Sprint 1. Sprint 1 uses only the lean web MVP described above. The future stack will be introduced after the MVP is proven and funded.
