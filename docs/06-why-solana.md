@@ -1,16 +1,23 @@
 ﻿# Why Solana
 
-## Speed and cost
-Sub-second finality and transaction fees around $0.0002 make micro-escrows and instant on-ramp, swap and escrow routing economically viable. This is not practical on Ethereum mainnet.
+Short answer: it is the chain that fits the escrow flow, the cost per booking and the reputation attestation model.
 
-## Token-2022 extensions
-Native support for non-transferable reputation attestations and controlled token behavior. This matches the work-credential model directly.
+## Cost and speed
 
-## Consumer UX
-Strong mobile and wallet tooling, embedded wallet SDKs and Solana Pay make an invisible blockchain experience possible for non-crypto users.
+A booking escrow is a small amount. Transaction fees of around 0.0002 dollars and sub-second finality make micro escrows work. On Ethereum mainnet the fee alone can be bigger than the booking.
 
-## Open standards
-Anchor for escrow patterns, Jupiter for swaps, Pyth for FX feeds, Squads for multisig. We build on documented, reusable primitives instead of inventing them.
+## Token-2022
+
+Token-2022 gives us non-transferable work credentials out of the box. The reputation attestation does not need a custom program for every booking.
+
+## Tooling we actually use
+
+- Anchor for the escrow program.
+- Jupiter for swaps later, not in the MVP.
+- Squads for treasury multisig.
+- Helius for webhooks, optional.
+- Pyth for FX rates, deferred.
 
 ## Public good
-Chi Chain will open-source a reusable service escrow program and non-transferable work reputation attestations as Solana public goods. Any marketplace, DAO, hiring tool or DePIN project on Solana can adopt them instead of rebuilding from scratch.
+
+We open source the escrow program and the credential schema. Any marketplace, DAO or hiring tool on Solana can reuse them.

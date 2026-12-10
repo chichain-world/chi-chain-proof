@@ -1,31 +1,36 @@
-﻿# Technical Architecture — Lean Web MVP
+﻿# Architecture
 
-This document outlines the high-level technical architecture for the Chi-Chain MVP. It is based on a lean, web-first approach to deliver a functional proof-of-build within Sprint 1.
+This is the lean web MVP for Chi-Chain. The goal of Sprint 1 is a working proof on Devnet, not the full product.
 
-## 1. System Overview
+## System
 
-- **Frontend:** A responsive web application built with **Next.js** and **React**. It handles user interfaces for workers, employers, and administrators.
-- **Backend:** A modular monolith built with **NestJS** and TypeScript. Provides clear boundaries between Auth, Profiles, Bookings, and Payments.
-- **Database:** **PostgreSQL** as the primary data store for all off-chain data (users, profiles, bookings, messages).
-- **Blockchain:** **Solana** (Devnet first, Mainnet later). Used for the $CHI token and the escrow smart contract.
-- **Smart Contracts:** Written in **Rust** using the **Anchor** framework.
+- Frontend: Next.js. Workers, employers and admins all use the same web app.
+- Backend: NestJS modular monolith. Modules: Auth, Profiles, Bookings, Messages, Chain, AI, Admin.
+- Database: PostgreSQL. Off-chain data only.
+- Chain: Solana Devnet first, Mainnet later.
+- Contracts: Anchor in Rust.
+- Token: Token-2022.
 
-## 2. Core Components
+## Core parts
 
-- **API Layer (NestJS):** REST endpoints for the frontend, business logic, auth, database access.
-- **Database (PostgreSQL):** Stores application state. See `02-database-schema.md`.
-- **Solana Program (Anchor):** Escrow logic. Holds funds in a PDA and releases based on signed instructions.
-- **AI Profile Builder:** Off-chain service using an LLM to help workers generate profile descriptions.
+- API layer (NestJS). REST endpoints, auth, business logic, DB access.
+- Database (PostgreSQL). Schema in 02-database-schema.md.
+- Escrow program (Anchor). Holds funds in a PDA. Releases on signed instructions.
+- AI profile builder. Off-chain LLM call. Helps workers write profiles.
 
-## 3. Data Flow
+## Data flow
 
-1. Employer creates a booking via the Next.js frontend.
-2. Request goes to the NestJS backend.
-3. Backend creates a booking record in PostgreSQL and initiates a Solana Devnet transaction to fund the escrow.
-4. The program emits an event, Helius webhook forwards it, backend updates status.
-5. Worker completes the service, employer confirms.
-6. Backend triggers escrow release on Solana.
+1. Employer creates a booking in the web app.
+2. Backend writes the booking to PostgreSQL and starts a Devnet transaction to fund the escrow.
+3. Anchor program emits an event. Helius webhook forwards it. Backend updates status.
+4. Worker completes the job. Employer confirms.
+5. Backend triggers the release on Solana.
 
-## 4. Future Target Architecture (Not Part of Sprint 1)
+## Open questions
 
-The full production target stack, including mobile clients, managed search and cache layers, and the complete fiat on/off-ramp integration, is documented separately in `diagrams/future-target-architecture.png`. It is not part of Sprint 1. Sprint 1 uses only the lean web MVP described above. The future stack will be introduced after the MVP is proven and funded.
+- Do we need Pyth FX in the MVP? Probably not. Use a simple rate later.
+- Do we need Helius on Devnet? Nice to have, not required. We can poll instead.
+
+## Future target architecture (not part of Sprint 1)
+
+The full production stack is in diagrams/future-target-architecture.png. It has mobile clients, Supabase, Typesense, Redis, Persona, Transak and Checkr. Not in Sprint 1. It comes after the MVP is proven and funded.

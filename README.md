@@ -1,26 +1,32 @@
-﻿# Chi Chain — Sprint 1 Proof of Build
+﻿# Chi Chain - Sprint 1 Proof of Build
 
-Public proof-of-build repository for Chi-Chain (chichain.world), a peer-to-peer skill booking marketplace on Solana. This repository contains the architecture, database schema, state machine, and roadmap produced during Sprint 1.
+Public proof-of-build repo for Chi-Chain (chichain.world), a peer-to-peer skill booking marketplace on Solana. This repo holds what we produced in Sprint 1: architecture, database schema, booking state machine, roadmap and token framework.
 
 ## Status
-Sprint 1 in progress. Documentation first, code follows.
+
+Sprint 1 in progress. Docs first. Code follows.
 
 ## Contents
-- `docs/00-decision-log.md` — Resolved contradictions between source documents.
-- `docs/01-architecture.md` — Technical architecture for the lean web MVP.
-- `docs/02-database-schema.md` — PostgreSQL schema.
-- `docs/03-state-machine.md` — Booking lifecycle states.
-- `docs/04-tokenomics.md` — $CHI token allocation and vesting framework.
-- `docs/05-roadmap.md` — 6-month delivery roadmap.
-- `docs/06-why-solana.md` — Technical justification for using Solana.
-- `diagrams/` — System overview diagrams.
 
-## Technical Baseline
-- **Platform:** Lean Web MVP (Next.js frontend, NestJS modular monolith backend).
-- **Database:** PostgreSQL.
-- **Blockchain:** Solana Devnet first, Mainnet later.
-- **Smart Contracts:** Anchor framework (Rust).
-- **Token Standard:** Token-2022.
+- docs/00-decision-log.md - how we resolved the contradictions in the source docs
+- docs/01-architecture.md - lean web MVP architecture
+- docs/02-database-schema.md - PostgreSQL tables
+- docs/03-state-machine.md - booking lifecycle
+- docs/04-tokenomics.md - CHI supply and vesting, pending confirmation
+- docs/05-roadmap.md - 6 month plan
+- docs/06-why-solana.md - why Solana and not another chain
+- docs/07-requirements-traceability.md - what Jana asked for and where it is
+- diagrams/ - system diagrams
+
+## Baseline
+
+- Frontend: Next.js
+- Backend: NestJS modular monolith
+- Database: PostgreSQL
+- Blockchain: Solana, Devnet first
+- Contracts: Anchor (Rust)
+- Token: Token-2022
 
 ## License
-This project is licensed under the MIT License for reusable, non-proprietary components. See the `LICENSE` file for details. Commercial application logic remains in a private repository.
+
+MIT for the reusable parts. Commercial application code stays in the private repo.
